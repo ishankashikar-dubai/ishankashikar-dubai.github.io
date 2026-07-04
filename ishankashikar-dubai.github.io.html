@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ishan Kashikar | Data & MIS Analyst</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Inter',sans-serif; background:#ffffff; color:#000000; line-height:1.6; }
+
+/* ── VARIABLES ── */
+:root {
+  --navy:#0f2744;
+  --navy-light:#1a3a5c;
+  --teal:#0d9488;
+  --gold:#d97706;
+  --white:#ffffff;
+  --off:#f4f6f9;
+  --border:#dde3ec;
+  --text:#000000;
+  --muted:#4b5563;
+  --red:#dc2626;
+  --amber:#d97706;
+  --green:#059669;
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:999;
+  background:var(--navy);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 6%; height:60px;
+  border-bottom:2px solid rgba(251,191,36,0.25);
+  box-shadow:0 2px 12px rgba(0,0,0,0.18);
+}
+.nav-name { color:#fff; font-weight:800; font-size:0.95rem; letter-spacing:0.3px; }
+.nav-name span { color:#fbbf24; }
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a { color:rgba(255,255,255,0.7); text-decoration:none; font-size:0.8rem; font-weight:600; letter-spacing:0.3px; transition:color 0.2s; }
+.nav-links a:hover { color:#fbbf24; }
+
+/* ── HERO ── */
+.hero {
+  background:var(--navy);
+  padding:120px 6% 80px;
+  display:flex; align-items:center; gap:4rem;
+  min-height:100vh;
+}
+.hero-left { flex:1; max-width:600px; }
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  border:1px solid rgba(251,191,36,0.4);
+  color:#fbbf24; font-size:0.7rem; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase;
+  padding:0.4rem 1rem; border-radius:4px; margin-bottom:2rem;
+}
+.hero h1 {
+  font-size:clamp(2.6rem,4.5vw,3.8rem);
+  font-weight:900; color:#fff; line-height:1.08;
+  letter-spacing:-1px; margin-bottom:0.75rem;
+}
+.hero h1 .accent { color:#fbbf24; }
+.hero-role { font-size:1.05rem; color:rgba(255,255,255,0.55); font-weight:400; margin-bottom:1.5rem; letter-spacing:0.2px; }
+.hero-role strong { color:rgba(255,255,255,0.85); font-weight:600; }
+.hero-summary { font-size:0.93rem; color:rgba(255,255,255,0.72); line-height:1.8; margin-bottom:2.5rem; max-width:520px; }
+.hero-btns { display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:3rem; }
+.btn { padding:0.7rem 1.6rem; border-radius:6px; font-weight:600; font-size:0.83rem; text-decoration:none; display:inline-block; transition:all 0.2s; }
+.btn-gold { background:#fbbf24; color:var(--navy); }
+.btn-gold:hover { background:#f59e0b; }
+.btn-outline { border:1.5px solid rgba(255,255,255,0.2); color:#fff; }
+.btn-outline:hover { border-color:rgba(255,255,255,0.5); background:rgba(255,255,255,0.05); }
+.hero-contact { display:flex; gap:2rem; flex-wrap:wrap; }
+.hero-contact a { color:rgba(255,255,255,0.5); font-size:0.8rem; text-decoration:none; display:flex; align-items:center; gap:0.4rem; transition:color 0.2s; }
+.hero-contact a:hover { color:#fbbf24; }
+
+.hero-right { flex:0 0 320px; }
+.skills-panel { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:1.75rem; }
+.skills-panel h3 { font-size:0.65rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:1.25rem; }
+.core-skill { display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+.core-skill:last-child { margin-bottom:0; }
+.skill-info { display:flex; align-items:center; gap:0.75rem; }
+.skill-dot { width:8px; height:8px; border-radius:50%; background:#fbbf24; flex-shrink:0; }
+.skill-name { font-size:0.88rem; font-weight:600; color:#fff; }
+.skill-sub { font-size:0.72rem; color:rgba(255,255,255,0.4); margin-top:0.1rem; }
+.skill-bar-wrap { width:80px; height:4px; background:rgba(255,255,255,0.1); border-radius:2px; }
+.skill-bar { height:4px; border-radius:2px; background:linear-gradient(90deg,#0d9488,#fbbf24); }
+
+/* ── SECTION WRAPPER ── */
+.page-section { padding:80px 6%; max-width:1200px; margin:0 auto; }
+.sec-header { margin-bottom:3rem; }
+.sec-kicker { font-size:0.68rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--teal); margin-bottom:0.4rem; }
+.sec-title { font-size:clamp(1.6rem,2.5vw,2.1rem); font-weight:800; color:#0f2744; }
+.sec-title span { color:var(--teal); }
+.sec-divider { width:40px; height:3px; background:var(--gold); border-radius:2px; margin-top:0.75rem; }
+
+/* ── ABOUT ── */
+.about-wrap { display:grid; grid-template-columns:1.6fr 1fr; gap:3.5rem; align-items:start; }
+.about-body p { color:#000000; font-size:0.92rem; line-height:1.85; margin-bottom:1rem; }
+.about-body p strong { color:var(--navy); font-weight:700; }
+.edu-cards { display:flex; flex-direction:column; gap:0.75rem; margin-top:1.5rem; }
+.edu-card { background:#f4f6f9; border:1px solid var(--border); border-radius:10px; padding:1rem 1.25rem; border-left:3px solid var(--navy); box-shadow:0 1px 4px rgba(15,39,68,0.05); }
+.edu-deg { font-size:0.85rem; font-weight:700; color:var(--navy); }
+.edu-inst { font-size:0.78rem; color:var(--muted); margin-top:0.15rem; }
+.tools-panel h4 { font-size:0.68rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:0.75rem; }
+.tool-chips { display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.5rem; }
+.chip { padding:0.3rem 0.75rem; border-radius:6px; font-size:0.75rem; font-weight:600; }
+.chip-core { background:#eff6ff; color:var(--navy); border:1px solid #bfdbfe; }
+.chip-sec { background:var(--off); color:#374151; border:1px solid var(--border); }
+
+/* ── PROJECT SECTION BG alternating ── */
+.bg-white { background:#ffffff; }
+.bg-off { background:#f4f6f9; }
+
+/* ── PROJECT CARD ── */
+.proj-wrap { max-width:1200px; margin:0 auto; padding:80px 6%; }
+.proj-tag-row { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.75rem; }
+.ptag { padding:0.3rem 0.8rem; border-radius:4px; font-size:0.68rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
+.pt-navy { background:var(--navy); color:#fff; }
+.pt-teal { background:#ccfbf1; color:#0f766e; }
+.pt-gold { background:#fef3c7; color:#92400e; }
+.pt-purple { background:#ede9fe; color:#5b21b6; }
+
+.proj-grid { display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:start; }
+.proj-grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.25rem; }
+.proj-full { grid-column:1/-1; }
+
+.proj-title-block { margin-bottom:2rem; }
+.proj-num { font-size:0.65rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--teal); margin-bottom:0.4rem; }
+.proj-title { font-size:clamp(1.5rem,2.5vw,2rem); font-weight:800; color:#0f2744; line-height:1.2; }
+.proj-company { font-size:0.85rem; color:var(--muted); margin-top:0.4rem; }
+
+.problem-box {
+  background:#fff; border:1px solid var(--border);
+  border-left:4px solid var(--navy);
+  border-radius:0 10px 10px 0; padding:1.25rem 1.5rem;
+  margin-bottom:1.75rem;
+  box-shadow:0 2px 8px rgba(15,39,68,0.06);
+}
+.problem-box .pb-label { font-size:0.65rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--navy); margin-bottom:0.5rem; }
+.problem-box p { font-size:0.88rem; color:#000000; line-height:1.75; }
+
+/* KPI strip */
+.kpi-row { display:grid; gap:1rem; margin-bottom:1.75rem; }
+.kpi-row-3 { grid-template-columns:repeat(3,1fr); }
+.kpi-row-4 { grid-template-columns:repeat(4,1fr); }
+.kpi-box { background:#ffffff; border:1px solid var(--border); border-radius:10px; padding:1.25rem 1rem; text-align:center; box-shadow:0 2px 8px rgba(15,39,68,0.06); }
+.kpi-box.on-off { background:var(--off); }
+.kpi-num { font-size:1.75rem; font-weight:800; color:var(--navy); line-height:1; }
+.kpi-num.red { color:var(--red); }
+.kpi-num.amber { color:var(--amber); }
+.kpi-num.green { color:var(--green); }
+.kpi-lbl { font-size:0.68rem; font-weight:500; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; margin-top:0.4rem; }
+
+/* Chart cards */
+.chart-card { background:#ffffff; border:1px solid var(--border); border-radius:10px; padding:1.25rem; box-shadow:0 2px 8px rgba(15,39,68,0.06); }
+.chart-card.on-off { background:var(--off); }
+.chart-card h5 { font-size:0.68rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:1rem; }
+.ch { position:relative; height:190px; }
+.ch-sm { position:relative; height:160px; }
+.ch-md { position:relative; height:220px; }
+
+/* Table */
+.tbl-wrap { overflow-x:auto; border-radius:10px; border:1px solid var(--border); margin-bottom:1.5rem; box-shadow:0 2px 8px rgba(15,39,68,0.06); }
+table { width:100%; border-collapse:collapse; font-size:0.8rem; }
+th { background:var(--navy); color:#fff; padding:0.65rem 1rem; text-align:left; font-weight:600; font-size:0.7rem; letter-spacing:0.5px; white-space:nowrap; }
+td { padding:0.6rem 1rem; border-bottom:1px solid var(--border); color:#000000; }
+tr:last-child td { border-bottom:none; }
+tr:nth-child(even) td { background:#fafafa; }
+.badge { padding:0.2rem 0.55rem; border-radius:4px; font-size:0.67rem; font-weight:700; white-space:nowrap; }
+.br { background:#fee2e2; color:#991b1b; }
+.ba { background:#fef3c7; color:#92400e; }
+.bg { background:#d1fae5; color:#065f46; }
+.bb { background:#dbeafe; color:#1e40af; }
+
+/* Impact bullets */
+.impact-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-top:1.5rem; }
+.impact-grid li { list-style:none; display:flex; align-items:flex-start; gap:0.5rem; font-size:0.83rem; color:#000000; line-height:1.6; }
+.impact-grid li::before { content:'→'; color:var(--teal); font-weight:700; flex-shrink:0; font-size:0.8rem; margin-top:0.1rem; }
+
+/* CRM Steps */
+.steps-row { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.75rem; }
+.step-card { background:var(--navy); border-radius:8px; padding:1.25rem; }
+.step-num { font-size:0.62rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#fbbf24; margin-bottom:0.4rem; }
+.step-title { font-size:0.9rem; font-weight:700; color:#fff; margin-bottom:0.4rem; }
+.step-desc { font-size:0.76rem; color:rgba(255,255,255,0.75); line-height:1.6; }
+
+/* Rec cards */
+.rec-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.5rem; }
+.rec-card { background:#ffffff; border:1px solid var(--border); border-radius:10px; padding:1.25rem; border-top:3px solid var(--teal); box-shadow:0 2px 8px rgba(15,39,68,0.06); }
+.rec-card.gold { border-top-color:var(--gold); }
+.rec-card.navy { border-top-color:var(--navy); }
+.rec-card h5 { font-size:0.83rem; font-weight:700; color:var(--navy); margin-bottom:0.4rem; }
+.rec-card p { font-size:0.78rem; color:#000000; line-height:1.65; }
+
+/* Framework table */
+.framework-row { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-bottom:1.5rem; }
+.fw-card { background:#ffffff; border:1px solid var(--border); border-radius:10px; padding:1.25rem; box-shadow:0 2px 8px rgba(15,39,68,0.06); }
+.fw-card h5 { font-size:0.68rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:0.875rem; }
+.fw-item { display:flex; gap:0.75rem; align-items:flex-start; padding:0.5rem 0; border-bottom:1px solid var(--border); font-size:0.82rem; }
+.fw-item:last-child { border-bottom:none; }
+.fw-label { font-weight:600; color:var(--navy); white-space:nowrap; min-width:130px; }
+.fw-desc { color:#000000; }
+
+/* ── CONTACT ── */
+.contact-section { background:var(--navy); padding:80px 6%; text-align:center; }
+.contact-section h2 { font-size:2rem; font-weight:800; color:#fff; margin-bottom:0.75rem; }
+.contact-section p { color:rgba(255,255,255,0.72); font-size:0.92rem; margin-bottom:2.5rem; max-width:480px; margin-left:auto; margin-right:auto; }
+.contact-links { display:flex; gap:0.875rem; justify-content:center; flex-wrap:wrap; }
+.c-btn { display:flex; align-items:center; gap:0.5rem; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); color:#fff; padding:0.7rem 1.5rem; border-radius:6px; font-weight:600; font-size:0.82rem; text-decoration:none; transition:background 0.2s; }
+.c-btn:hover { background:rgba(255,255,255,0.15); }
+.c-btn.gold { background:#fbbf24; color:var(--navy); border-color:#fbbf24; }
+.c-btn.gold:hover { background:#f59e0b; }
+
+footer { background:#071829; color:rgba(255,255,255,0.4); text-align:center; padding:2rem; font-size:0.75rem; letter-spacing:0.3px; border-top:1px solid rgba(251,191,36,0.15); }
+
+/* ── DIVIDER ── */
+.section-divider { height:1px; background:linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent); margin:0 6%; }
+
+/* ── RESPONSIVE ── */
+@media (max-width:900px) {
+  .hero { flex-direction:column; gap:2.5rem; min-height:auto; padding:100px 5% 60px; }
+  .hero-right { flex:none; width:100%; }
+  .about-wrap { grid-template-columns:1fr; }
+  .proj-grid { grid-template-columns:1fr; }
+  .proj-grid-3 { grid-template-columns:1fr; }
+  .kpi-row-3, .kpi-row-4 { grid-template-columns:repeat(2,1fr); }
+  .steps-row, .rec-cards { grid-template-columns:1fr; }
+  .impact-grid { grid-template-columns:1fr; }
+  .framework-row { grid-template-columns:1fr; }
+  .nav-links { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-name">Ishan <span>Kashikar</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#p1">Cogoport</a></li>
+    <li><a href="#p2">Arch Biotech</a></li>
+    <li><a href="#p3">IBR</a></li>
+    <li><a href="#p4">Tata Capital</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span>📍</span> Available for Opportunities · Dubai, UAE
+    </div>
+    <h1>Ishan<br><span class="accent">Kashikar</span></h1>
+    <p class="hero-role"><strong>MBA Finance</strong> · SP Jain School of Global Management<br>Data & MIS Analyst · Logistics & Operations</p>
+    <p class="hero-summary">Finance-trained analyst who has built payment prioritisation systems used daily in freight operations, designed dealer CRM workflows from scratch, and delivered research to Tata Capital's executive team — all grounded in Power BI, SQL, Excel, and Python.</p>
+    <div class="hero-btns">
+      <a href="#p1" class="btn btn-gold">View Projects ↓</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-contact">
+      <a href="mailto:ishankashikar13@gmail.com">✉ ishankashikar13@gmail.com</a>
+      <a href="tel:+918600368929">📞 +91 86003 68929</a>
+      <a href="https://linkedin.com/in/ishan-kashikar" target="_blank">🔗 LinkedIn</a>
+      <a href="https://github.com/ishan-kashikar" target="_blank">💻 GitHub</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="skills-panel">
+      <h3>Core Technical Skills</h3>
+      <div class="core-skill">
+        <div class="skill-info">
+          <div class="skill-dot"></div>
+          <div><div class="skill-name">Power BI</div><div class="skill-sub">DAX · Interactive Dashboards</div></div>
+        </div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div>
+      </div>
+      <div class="core-skill">
+        <div class="skill-info">
+          <div class="skill-dot"></div>
+          <div><div class="skill-name">SQL</div><div class="skill-sub">Queries · Joins · Aggregations</div></div>
+        </div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div>
+      </div>
+      <div class="core-skill">
+        <div class="skill-info">
+          <div class="skill-dot"></div>
+          <div><div class="skill-name">Excel</div><div class="skill-sub">Pivot Tables · Aging Reports · MIS</div></div>
+        </div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div>
+      </div>
+      <div class="core-skill">
+        <div class="skill-info">
+          <div class="skill-dot"></div>
+          <div><div class="skill-name">Python</div><div class="skill-sub">Pandas · Seaborn · Analysis</div></div>
+        </div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div>
+      </div>
+      <div style="margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid rgba(255,255,255,0.08);">
+        <h3 style="margin-bottom:0.875rem;">Domain Knowledge</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+          <span style="background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.6);border-radius:4px;padding:0.25rem 0.65rem;font-size:0.72rem;font-weight:500;">FCL Freight Ops</span>
+          <span style="background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.6);border-radius:4px;padding:0.25rem 0.65rem;font-size:0.72rem;font-weight:500;">Receivables Mgmt</span>
+          <span style="background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.6);border-radius:4px;padding:0.25rem 0.65rem;font-size:0.72rem;font-weight:500;">CRM Systems</span>
+          <span style="background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.6);border-radius:4px;padding:0.25rem 0.65rem;font-size:0.72rem;font-weight:500;">Dealer Network Ops</span>
+          <span style="background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.6);border-radius:4px;padding:0.25rem 0.65rem;font-size:0.72rem;font-weight:500;">Financial Modelling</span>
+          <span style="background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.6);border-radius:4px;padding:0.25rem 0.65rem;font-size:0.72rem;font-weight:500;">Market Research</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<div class="bg-white">
+<div class="page-section" id="about">
+  <div class="sec-header">
+    <p class="sec-kicker">Background</p>
+    <h2 class="sec-title">MBA Finance. <span>Operations-tested.</span></h2>
+    <div class="sec-divider"></div>
+  </div>
+  <div class="about-wrap">
+    <div class="about-body">
+      <p>I graduated from <strong>SP Jain School of Global Management</strong> with an MBA in Finance and Business Analytics — a program spanning Dubai, Singapore, and Mumbai campuses. Before that, a <strong>B.Tech in Biotechnology from DY Patil University</strong>, which taught me systematic problem-solving before I applied it to business data.</p>
+      <p>My MBA was not classroom-only. I completed a <strong>Finance and Business Analytics internship at Cogoport (Singapore)</strong> — a freight-tech platform — where I built the payment prioritisation framework this portfolio showcases. Back in India, I took on operations and MIS work at <strong>Arch Biotech</strong>, managing dealer receivables and implementing CRM across 4 states. My Group Industry Project, conducted in <strong>Dubai with Tata Capital</strong>, gave me firsthand exposure to the UAE fintech and NBFC landscape.</p>
+      <p>I'm now targeting <strong>Data Analyst, MIS Analyst, Business Analyst, and Supply Chain Analyst</strong> roles in Dubai — where my blend of finance grounding, logistics ops experience, and analytical skills is most relevant.</p>
+      <div class="edu-cards">
+        <div class="edu-card">
+          <div class="edu-deg">MBA — Finance & Business Analytics</div>
+          <div class="edu-inst">SP Jain School of Global Management · Dubai · Singapore · Mumbai · 2024–25</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-deg">B.Tech — Biotechnology</div>
+          <div class="edu-inst">DY Patil University · Navi Mumbai · 2020–24</div>
+        </div>
+      </div>
+    </div>
+    <div class="tools-panel">
+      <h4>Core Tools</h4>
+      <div class="tool-chips">
+        <span class="chip chip-core">Power BI</span>
+        <span class="chip chip-core">SQL</span>
+        <span class="chip chip-core">Excel</span>
+        <span class="chip chip-core">Python</span>
+      </div>
+      <h4>Libraries & Frameworks</h4>
+      <div class="tool-chips">
+        <span class="chip chip-sec">Pandas</span>
+        <span class="chip chip-sec">Seaborn</span>
+        <span class="chip chip-sec">DAX</span>
+        <span class="chip chip-sec">Pivot Tables</span>
+        <span class="chip chip-sec">Power Query</span>
+      </div>
+      <h4>Business Skills</h4>
+      <div class="tool-chips">
+        <span class="chip chip-sec">MIS Reporting</span>
+        <span class="chip chip-sec">Aging Analysis</span>
+        <span class="chip chip-sec">Financial Modelling</span>
+        <span class="chip chip-sec">CRM Operations</span>
+        <span class="chip chip-sec">Tally ERP</span>
+        <span class="chip chip-sec">Supply Chain Analytics</span>
+        <span class="chip chip-sec">Market Research</span>
+        <span class="chip chip-sec">Stakeholder Reporting</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ── PROJECT 1: COGOPORT ── -->
+<div class="bg-off" id="p1">
+<div class="proj-wrap">
+  <div class="proj-title-block">
+    <p class="proj-num">Project 01 of 04</p>
+    <h2 class="proj-title">Priority Payment Planning &<br>ETA / ETD Shipment Intelligence</h2>
+    <p class="proj-company">Cogoport Pvt. Ltd. · Finance & Logistics Analytics Internship · Singapore · 2024</p>
+  </div>
+  <div class="proj-tag-row">
+    <span class="ptag pt-navy">Python</span>
+    <span class="ptag pt-navy">Pandas</span>
+    <span class="ptag pt-navy">Excel</span>
+    <span class="ptag pt-teal">Power BI Dashboard</span>
+    <span class="ptag pt-gold">FCL Freight Operations</span>
+    <span class="ptag pt-purple">Payment Prioritisation</span>
+  </div>
+
+  <div class="problem-box">
+    <div class="pb-label">Problem Statement</div>
+    <p>Cogoport processed <strong>300+ vendor bills weekly</strong> across 15+ international trade lanes with no structured prioritisation logic. Planners had no visibility on which bills were urgent relative to vessel ETD/ETA. Payments were being processed in order of receipt — meaning high-risk, short-transit shipments were often missed, attracting <strong>detention and demurrage charges</strong>. There was also no single view of bill status across shipping lines like Hapag Lloyd, Maersk, CMA CGM, and Cosco simultaneously.</p>
+  </div>
+
+  <div class="kpi-row kpi-row-4">
+    <div class="kpi-box on-off"><div class="kpi-num">351</div><div class="kpi-lbl">Total Bills Analysed</div></div>
+    <div class="kpi-box on-off"><div class="kpi-num red">44</div><div class="kpi-lbl">P0 — Critical Priority</div></div>
+    <div class="kpi-box on-off"><div class="kpi-num amber">10</div><div class="kpi-lbl">P1 — High Priority</div></div>
+    <div class="kpi-box on-off"><div class="kpi-num" style="color:var(--navy);">₹29.4L</div><div class="kpi-lbl">P0 Exposure (Jun Cycle)</div></div>
+  </div>
+
+  <div class="proj-grid">
+    <div class="chart-card">
+      <h5>Payment Priority Breakdown</h5>
+      <div class="ch"><canvas id="c1a"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h5>Bills by Shipping Line</h5>
+      <div class="ch"><canvas id="c1b"></canvas></div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.25rem;" class="proj-grid">
+    <div class="chart-card">
+      <h5>P0 Trigger Reasons</h5>
+      <div class="ch"><canvas id="c1c"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h5>Payment Status Distribution</h5>
+      <div class="ch"><canvas id="c1d"></canvas></div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap" style="margin-top:1.5rem;">
+    <table>
+      <thead><tr><th>Shipment #</th><th>Customer</th><th>Route</th><th>Shipping Line</th><th>ETA</th><th>Bill Amount (₹)</th><th>Priority</th><th>Trigger Reason</th></tr></thead>
+      <tbody>
+        <tr><td>199515</td><td>FELMINEX</td><td>Mundra → Jakarta</td><td>Wan Hai</td><td>16 Jun</td><td>97,302</td><td><span class="badge br">P0</span></td><td>Short transit</td></tr>
+        <tr><td>199295</td><td>Gravita India Ltd</td><td>Mundra → Hamad</td><td>Cosco</td><td>24 Jun</td><td>5,70,225</td><td><span class="badge br">P0</span></td><td>LDC Risk</td></tr>
+        <tr><td>199331</td><td>l-tile granito llp</td><td>Mundra → Aqaba</td><td>Poseidon</td><td>30 Jun</td><td>5,12,059</td><td><span class="badge br">P0</span></td><td>Short transit</td></tr>
+        <tr><td>199603</td><td>Devendra Upadhyay</td><td>JNPT → Durban</td><td>CMA CGM</td><td>3 Jul</td><td>32,141</td><td><span class="badge ba">P1</span></td><td>Credit window</td></tr>
+        <tr><td>199587</td><td>Mohammad Farookh</td><td>JNPT → Casablanca</td><td>Hapag Lloyd</td><td>25 Jun</td><td>10,431</td><td><span class="badge ba">P1</span></td><td>Cancellation charge</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ul class="impact-grid">
+    <li>Built Python priority scoring model — P0 / P1 / Nil classification per bill per cycle</li>
+    <li>Mapped ETD/ETA timestamps to flag same-day payment needs on short-transit lanes</li>
+    <li>Identified ₹29.4L in P0 bills requiring immediate clearance to avoid demurrage</li>
+    <li>Framework adopted as daily operations reference by team lead during internship</li>
+    <li>Covered 5 payment cycles May–Aug across 15+ trade lanes (Africa, ME, SE Asia, Americas)</li>
+    <li>Reduced manual triage time by creating a single-view prioritised payment queue in Excel</li>
+  </ul>
+</div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ── PROJECT 2: ARCH BIOTECH ── -->
+<div class="bg-white" id="p2">
+<div class="proj-wrap">
+  <div class="proj-title-block">
+    <p class="proj-num">Project 02 of 04</p>
+    <h2 class="proj-title">Dealer CRM Rollout &<br>Receivables Intelligence System</h2>
+    <p class="proj-company">Arch Biotech Pvt. Ltd. · Operations & MIS Management · Nagpur · 2025–26</p>
+  </div>
+  <div class="proj-tag-row">
+    <span class="ptag pt-navy">Excel</span>
+    <span class="ptag pt-navy">Tally ERP</span>
+    <span class="ptag pt-teal">CRM · IMCONNECT</span>
+    <span class="ptag pt-gold">Aging Reports</span>
+    <span class="ptag pt-purple">Dealer Network Ops</span>
+  </div>
+
+  <div class="problem-box">
+    <div class="pb-label">Problem Statement</div>
+    <p>Arch Biotech operated a dealer network across <strong>Haryana, Punjab, Rajasthan, and UP</strong> with zero structured visibility. <strong>Problem A — CRM:</strong> Field RMs had no visit tracking system. Management had no data on dealer coverage frequency, time spent, or visit purpose — making performance review entirely subjective. <strong>Problem B — Receivables:</strong> ₹21.5L+ in overdue outstanding across 117+ dealers with no aging structure. No RM-level accountability, no escalation logic, and in several cases individual RMs had monopolised dealer relationships making direct company outreach impossible.</p>
+  </div>
+
+  <!-- CRM -->
+  <p style="font-size:0.65rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:0.875rem;">Part A — CRM Implementation (IMCONNECT)</p>
+  <div class="steps-row">
+    <div class="step-card">
+      <div class="step-num">Phase 01</div>
+      <div class="step-title">Field Onboarding</div>
+      <div class="step-desc">All 8 regional managers enrolled on IMCONNECT mobile CRM. Regions mapped — Haryana (Dabwali, Sirsa, Rania), Punjab (Abohar), Rajasthan (Hanumangarh, Sri Ganganagar), UP.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">Phase 02</div>
+      <div class="step-title">Live Visit Tracking</div>
+      <div class="step-desc">Agency visit reports activated per RM — capturing date, activity time, time spent, agency type (distributor/dealer), visit purpose, remarks, and photo evidence per visit.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">Phase 03</div>
+      <div class="step-title">Weekly MIS Reporting</div>
+      <div class="step-desc">Employee-Wise Visit Reports, Day Reports, Attendance, and TaDa Reports extracted weekly. Linked to RM performance scorecard reviewed by management.</div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Date</th><th>RM</th><th>Agency Name</th><th>Region</th><th>Agency Type</th><th>Purpose</th><th>Time Spent</th></tr></thead>
+      <tbody>
+        <tr><td>25 Jun 2026</td><td>Pankaj Sharma</td><td>Goutam Pesticides</td><td>Dabwali</td><td><span class="badge bb">Distributor</span></td><td>Meeting New Product</td><td>30 min</td></tr>
+        <tr><td>25 Jun 2026</td><td>Pankaj Sharma</td><td>Haryana Beej Bhandar</td><td>Dabwali</td><td><span class="badge bg">Dealer</span></td><td>Meeting New Product</td><td>20 min</td></tr>
+        <tr><td>25 Jun 2026</td><td>Akhilesh Kumar</td><td>Yadav Beej Banpur</td><td>Sanichara Bazar</td><td><span class="badge bg">Dealer</span></td><td>Regular Visit</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RECEIVABLES -->
+  <p style="font-size:0.65rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:0.875rem;margin-top:2rem;">Part B — Receivables Intelligence (Excel MIS)</p>
+
+  <div class="kpi-row kpi-row-4">
+    <div class="kpi-box"><div class="kpi-num">117<span style="font-size:1rem">+</span></div><div class="kpi-lbl">Dealers Tracked</div></div>
+    <div class="kpi-box"><div class="kpi-num">₹1.04Cr</div><div class="kpi-lbl">Haryana YTD Sales</div></div>
+    <div class="kpi-box"><div class="kpi-num amber">₹6.6L</div><div class="kpi-lbl">0–90 Days Outstanding</div></div>
+    <div class="kpi-box"><div class="kpi-num red">₹8.4L</div><div class="kpi-lbl">90+ Days Overdue</div></div>
+  </div>
+
+  <div class="proj-grid">
+    <div class="chart-card">
+      <h5>Sales vs Collected vs Outstanding — By State</h5>
+      <div class="ch-md"><canvas id="c2a"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h5>Overdue by RM — Haryana (0–90 vs 90+ Days)</h5>
+      <div class="ch-md"><canvas id="c2b"></canvas></div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap" style="margin-top:1.25rem;">
+    <table>
+      <thead><tr><th>Dealer</th><th>RM</th><th>State</th><th>YTD Sales (₹)</th><th>Collected (₹)</th><th>90+ Days Overdue (₹)</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td>New Nagra Pesticides</td><td>Shubham Kumar</td><td>Haryana</td><td>—</td><td>30,000</td><td>1,13,947</td><td><span class="badge br">Critical</span></td></tr>
+        <tr><td>Sethi Agriculture Store</td><td>Shubham Kumar</td><td>Haryana</td><td>—</td><td>—</td><td>70,687</td><td><span class="badge br">Critical</span></td></tr>
+        <tr><td>Kumar Traders</td><td>Shubham Kumar</td><td>Haryana</td><td>—</td><td>—</td><td>49,103</td><td><span class="badge br">Critical</span></td></tr>
+        <tr><td>Jai Shiv Shankar BBS</td><td>Prabhuram Sharma</td><td>Rajasthan</td><td>—</td><td>1,75,000</td><td>2,29,148</td><td><span class="badge br">Critical</span></td></tr>
+        <tr><td>Sohan Lal Aggarawal</td><td>Parvindar</td><td>Punjab</td><td>—</td><td>—</td><td>78,900</td><td><span class="badge br">Critical</span></td></tr>
+        <tr><td>New Farmer Solution</td><td>Prabhuram Sharma</td><td>Rajasthan</td><td>—</td><td>—</td><td>51,798</td><td><span class="badge ba">High</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ul class="impact-grid">
+    <li>First structured field visit data in company history via IMCONNECT rollout</li>
+    <li>5-bucket aging system (current → 30 → 60 → 90 → 90+ days) built from Tally exports in Excel</li>
+    <li>Identified 3 RMs with 90+ day exposure individually exceeding ₹2L — escalated formally</li>
+    <li>Direct dealer outreach protocol created to break RM-controlled information monopoly</li>
+    <li>Haryana + Rajasthan combined overdue of ₹21.5L flagged and recovery plan initiated</li>
+    <li>RM-level weekly collections vs. outstanding report introduced for management review</li>
+  </ul>
+</div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ── PROJECT 3: IBR ── -->
+<div class="bg-off" id="p3">
+<div class="proj-wrap">
+  <div class="proj-title-block">
+    <p class="proj-num">Project 03 of 04</p>
+    <h2 class="proj-title">International Business Research:<br>Market Entry & Strategy</h2>
+    <p class="proj-company">SP Jain School of Global Management · MBA International Business Research · 2024</p>
+  </div>
+  <div class="proj-tag-row">
+    <span class="ptag pt-navy">Excel</span>
+    <span class="ptag pt-navy">Python</span>
+    <span class="ptag pt-teal">Market Research</span>
+    <span class="ptag pt-gold">Financial Modelling</span>
+    <span class="ptag pt-purple">Strategic Frameworks</span>
+  </div>
+
+  <div class="problem-box">
+    <div class="pb-label">Problem Statement</div>
+    <p>The IBR project required conducting a <strong>full international business research engagement</strong> — structured as a real consulting assignment. The challenge was to evaluate a cross-border market opportunity from first principles: defining the problem, collecting primary and secondary data, applying rigorous strategic frameworks, building a financial model, and delivering <strong>board-level recommendations</strong> that are both analytically grounded and practically actionable. The project was conducted across SP Jain's Dubai, Singapore, and Mumbai campuses, requiring cross-cultural coordination and a global research lens.</p>
+  </div>
+
+  <div class="framework-row">
+    <div class="fw-card">
+      <h5>Strategic Frameworks Applied</h5>
+      <div class="fw-item"><span class="fw-label">📊 PESTLE</span><span class="fw-desc">Macro environment mapping — political, economic, social, technological, legal, environmental</span></div>
+      <div class="fw-item"><span class="fw-label">🔷 Porter's Five Forces</span><span class="fw-desc">Competitive intensity analysis across market verticals</span></div>
+      <div class="fw-item"><span class="fw-label">📋 SWOT</span><span class="fw-desc">Internal capability vs. external market opportunity mapping</span></div>
+      <div class="fw-item"><span class="fw-label">📌 Entry Strategy</span><span class="fw-desc">Partnership vs. greenfield vs. acquisition — comparative evaluation</span></div>
+    </div>
+    <div class="fw-card">
+      <h5>Research & Financial Components</h5>
+      <div class="fw-item"><span class="fw-label">🌍 Market Sizing</span><span class="fw-desc">TAM / SAM / SOM breakdown with source-backed estimates</span></div>
+      <div class="fw-item"><span class="fw-label">📈 Revenue Model</span><span class="fw-desc">3-year financial projections, breakeven analysis, scenario planning</span></div>
+      <div class="fw-item"><span class="fw-label">🎙️ Primary Research</span><span class="fw-desc">15+ stakeholder interviews and structured survey design & analysis</span></div>
+      <div class="fw-item"><span class="fw-label">📑 Executive Deck</span><span class="fw-desc">Board-ready presentation with strategic roadmap — delivered at SP Jain Dubai</span></div>
+    </div>
+  </div>
+
+  <ul class="impact-grid">
+    <li>Applied 6 strategic frameworks in a single integrated cross-border research deliverable</li>
+    <li>Primary research conducted across multiple geographies — interviews and structured surveys</li>
+    <li>Full financial model built in Excel — projections, breakeven, and sensitivity analysis</li>
+    <li>Presented final recommendations at SP Jain Dubai campus to faculty and industry panel</li>
+    <li>Cross-campus collaboration coordinated across Dubai, Singapore, and Mumbai teams</li>
+    <li>Demonstrated end-to-end analytical cycle: raw data → frameworks → actionable strategy</li>
+  </ul>
+</div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ── PROJECT 4: GIP ── -->
+<div class="bg-white" id="p4">
+<div class="proj-wrap">
+  <div class="proj-title-block">
+    <p class="proj-num">Project 04 of 04</p>
+    <h2 class="proj-title">Digital Partnerships in Housing Finance<br>for Indian Expats in the UAE</h2>
+    <p class="proj-company">Tata Capital Housing Finance Ltd · Group Industry Project · SP Jain × TCHFL · Dubai · May 2025</p>
+  </div>
+  <div class="proj-tag-row">
+    <span class="ptag pt-navy">Python</span>
+    <span class="ptag pt-navy">Pandas</span>
+    <span class="ptag pt-navy">Seaborn</span>
+    <span class="ptag pt-teal">Primary Research · 70 Surveys</span>
+    <span class="ptag pt-gold">Fintech Strategy</span>
+    <span class="ptag pt-purple">NRI Housing Finance</span>
+  </div>
+
+  <div class="problem-box">
+    <div class="pb-label">Problem Statement</div>
+    <p>Tata Capital Housing Finance Ltd (TCHFL) had limited NRI penetration despite <strong>3.5M+ Indian expats in the UAE</strong> remitting $17B+ annually — a significant portion directed toward Indian real estate. The research question: <strong>is digital partnership the viable path to capturing this market?</strong> Indian housing finance for NRIs was characterised by manual KYC, 5–10 day approval TATs, and paper-heavy documentation — while UAE's financial ecosystem offered biometric KYC, 1–2 day pre-approvals, and full API integration. The gap was real; the question was whether TCHFL could bridge it through strategic fintech partnerships.</p>
+  </div>
+
+  <div class="kpi-row kpi-row-4">
+    <div class="kpi-box"><div class="kpi-num">70</div><div class="kpi-lbl">NRI Respondents Surveyed</div></div>
+    <div class="kpi-box"><div class="kpi-num green">86%</div><div class="kpi-lbl">Prefer Fully Digital Process</div></div>
+    <div class="kpi-box"><div class="kpi-num green">91%</div><div class="kpi-lbl">Would Recommend Digital Loans</div></div>
+    <div class="kpi-box"><div class="kpi-num amber">71%</div><div class="kpi-lbl">Rate Real-Time Support Critical</div></div>
+  </div>
+
+  <div class="proj-grid">
+    <div class="chart-card">
+      <h5>Digital Process Preference (n = 70)</h5>
+      <div class="ch"><canvas id="c4a"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h5>Top Challenges in NRI Loan Application</h5>
+      <div class="ch"><canvas id="c4b"></canvas></div>
+    </div>
+  </div>
+
+  <div class="proj-grid" style="margin-top:1.25rem;">
+    <div class="chart-card">
+      <h5>Tata Capital HFL — Net Worth Growth (₹ Crore)</h5>
+      <div class="ch"><canvas id="c4c"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h5>Brand Familiarity Among NRI Respondents</h5>
+      <div class="ch"><canvas id="c4d"></canvas></div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap" style="margin-top:1.5rem;">
+    <table>
+      <thead><tr><th>Dimension</th><th>India — TCHFL Current State</th><th>UAE Market Standard</th></tr></thead>
+      <tbody>
+        <tr><td><strong>NRI KYC</strong></td><td><span class="badge ba">Manual / Notarised physical docs</span></td><td><span class="badge bg">Emirates ID + Video KYC instant</span></td></tr>
+        <tr><td><strong>Approval TAT</strong></td><td><span class="badge ba">5–10 working days</span></td><td><span class="badge bg">Pre-approval in 1–2 days</span></td></tr>
+        <tr><td><strong>Onboarding</strong></td><td><span class="badge ba">Partial digital, callbacks needed</span></td><td><span class="badge bg">Fully digital, real-time API</span></td></tr>
+        <tr><td><strong>Customer Support</strong></td><td><span class="badge ba">Semi-digital, limited NRI hours</span></td><td><span class="badge bg">24/7 WhatsApp + multilingual</span></td></tr>
+        <tr><td><strong>Credit Data</strong></td><td><span class="badge ba">AA framework — partial adoption</span></td><td><span class="badge bg">Al Etihad Credit Bureau — live</span></td></tr>
+        <tr><td><strong>Regulatory</strong></td><td><span class="badge ba">Conservative, RBI/NHB bound</span></td><td><span class="badge bg">CEPA + ADGM/DIFC fintech openness</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="rec-cards">
+    <div class="rec-card">
+      <h5>End-to-End Digital Onboarding</h5>
+      <p>Integrate UAE Pass and Al Etihad Credit Bureau APIs for NRI verification. Remove physical notarisation requirement for UAE-based applicants entirely.</p>
+    </div>
+    <div class="rec-card gold">
+      <h5>Fintech Partnership Model</h5>
+      <p>Partner with Emirates NBD, Mashreq, or FAB for API-level mortgage integration. Leverage UAE's mortgage process maturity and CEPA's light-touch licensing framework.</p>
+    </div>
+    <div class="rec-card navy">
+      <h5>NRI Brand Visibility</h5>
+      <p>TCHFL brand awareness among NRIs is moderate. Targeted Dubai-focused digital campaigns and co-branding with SBI/HDFC (already UAE-present) would accelerate penetration.</p>
+    </div>
+  </div>
+
+  <ul class="impact-grid">
+    <li>Led primary research — 70 NRI respondents across UAE, US, UK, and Singapore</li>
+    <li>Applied TAM & UTAUT frameworks to measure technology adoption behaviour and intent</li>
+    <li>India vs UAE comparative analysis across 6 housing finance dimensions</li>
+    <li>Used Python (Pandas + Seaborn) for all data processing, analysis, and chart generation</li>
+    <li>Presented research findings to faculty and industry panel at SP Jain Dubai campus</li>
+    <li>Identified UAE as highest-ROI digital partnership market for TCHFL NRI expansion</li>
+  </ul>
+</div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ── CONTACT ── -->
+<div class="contact-section" id="contact">
+  <h2>Let's Connect</h2>
+  <p>Open to MIS Analyst · Data Analyst · Business Analyst · Supply Chain Analyst roles in Dubai & GCC</p>
+  <div class="contact-links">
+    <a class="c-btn gold" href="mailto:ishankashikar13@gmail.com">✉ ishankashikar13@gmail.com</a>
+    <a class="c-btn" href="tel:+918600368929">📞 +91 86003 68929</a>
+    <a class="c-btn" href="https://linkedin.com/in/ishan-kashikar" target="_blank">LinkedIn</a>
+    <a class="c-btn" href="https://github.com/ishan-kashikar" target="_blank">GitHub</a>
+  </div>
+</div>
+
+<footer>
+  Ishan Kashikar &nbsp;·&nbsp; MBA Finance, SP Jain School of Global Management &nbsp;·&nbsp; Dubai, UAE<br>
+  ishankashikar13@gmail.com &nbsp;·&nbsp; +91 86003 68929
+</footer>
+
+<script>
+const N='#0f2744',T='#0d9488',G='#d97706',R='#dc2626',A='#d97706',GR='#059669',MU='#9ca3af';
+Chart.defaults.font={family:'Inter,sans-serif',size:11};
+Chart.defaults.color='#6b7280';
+
+/* P1 — Priority */
+new Chart('c1a',{type:'doughnut',data:{labels:['P0 — Critical','P1 — High','Nil — Standard'],datasets:[{data:[44,10,297],backgroundColor:[R,A,MU],borderWidth:2,borderColor:'#f8fafc'}]},options:{cutout:'68%',plugins:{legend:{position:'bottom',labels:{font:{size:10},boxWidth:10,padding:12}}}}});
+
+/* P1 — Lines */
+new Chart('c1b',{type:'bar',data:{labels:['Hapag Lloyd','Maersk','CMA CGM','Cosco','SAG Trans'],datasets:[{data:[55,44,29,26,13],backgroundColor:[N,N,T,T,G],borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:'#f3f4f6'},border:{display:false}},y:{grid:{display:false},border:{display:false},ticks:{font:{size:10}}}}}});
+
+/* P1 — Reasons */
+new Chart('c1c',{type:'pie',data:{labels:['Short Transit','LDC Risk','Surrender','Customer Paid'],datasets:[{data:[42,35,15,8],backgroundColor:[R,A,N,GR],borderWidth:2,borderColor:'#f8fafc'}]},options:{plugins:{legend:{position:'bottom',labels:{font:{size:10},boxWidth:10,padding:10}}}}});
+
+/* P1 — Status */
+new Chart('c1d',{type:'doughnut',data:{labels:['Unpaid','Partial','Cleared/Nil'],datasets:[{data:[68,8,24],backgroundColor:[R,A,GR],borderWidth:2,borderColor:'#f8fafc'}]},options:{cutout:'65%',plugins:{legend:{position:'bottom',labels:{font:{size:10},boxWidth:10,padding:12}}}}});
+
+/* P2 — State comparison */
+new Chart('c2a',{type:'bar',data:{labels:['Haryana','Rajasthan','Punjab'],datasets:[{label:'Sales',data:[9538623,819430,49829],backgroundColor:N},{label:'Collected',data:[5862999,1517000,75000],backgroundColor:T},{label:'Outstanding',data:[1507494,646958,235982],backgroundColor:A}]},options:{plugins:{legend:{position:'bottom',labels:{font:{size:10},boxWidth:10,padding:10}}},scales:{x:{grid:{display:false},border:{display:false}},y:{grid:{color:'#f3f4f6'},border:{display:false},ticks:{callback:v=>v>=100000?'₹'+Math.round(v/100000)+'L':v}}}}});
+
+/* P2 — RM Overdue */
+new Chart('c2b',{type:'bar',data:{labels:['Gurmeet','Harjinder','Naresh','Pankaj','Rajesh','Shubham'],datasets:[{label:'0–90 Days',data:[45890,0,0,155026,192237,171178],backgroundColor:A,borderRadius:4,borderSkipped:false},{label:'90+ Days',data:[0,0,0,1375,0,638333],backgroundColor:R,borderRadius:4,borderSkipped:false}]},options:{plugins:{legend:{position:'bottom',labels:{font:{size:10},boxWidth:10,padding:10}}},scales:{x:{stacked:true,grid:{display:false},border:{display:false},ticks:{font:{size:9}}},y:{stacked:true,grid:{color:'#f3f4f6'},border:{display:false},ticks:{callback:v=>v>=1000?Math.round(v/1000)+'K':v}}}}});
+
+/* P4 — Preference */
+new Chart('c4a',{type:'doughnut',data:{labels:['Prefer Digital','Prefer Physical'],datasets:[{data:[62,8],backgroundColor:[T,MU],borderWidth:2,borderColor:'#fff'}]},options:{cutout:'68%',plugins:{legend:{position:'bottom',labels:{font:{size:10},boxWidth:10,padding:12}}}}});
+
+/* P4 — Challenges */
+new Chart('c4b',{type:'bar',data:{labels:['Documentation','High Interest','Transparency','Communication','Processing Delays'],datasets:[{data:[16,12,10,9,7],backgroundColor:[R,A,A,G,G],borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:'#f3f4f6'},border:{display:false}},y:{grid:{display:false},border:{display:false},ticks:{font:{size:10}}}}}});
+
+/* P4 — Net Worth */
+new Chart('c4c',{type:'bar',data:{labels:['Mar 2022','Mar 2023','Sep 2024'],datasets:[{data:[4350,4880,5390],backgroundColor:[N,T,G],borderRadius:6,borderSkipped:false}]},options:{plugins:{legend:{display:false}},scales:{x:{grid:{display:false},border:{display:false}},y:{grid:{color:'#f3f4f6'},border:{display:false},ticks:{callback:v=>'₹'+v+'Cr'}}}}});
+
+/* P4 — Familiarity */
+new Chart('c4d',{type:'doughnut',data:{labels:['Somewhat Familiar','Very Familiar','Not Familiar'],datasets:[{data:[40,15,15],backgroundColor:[T,N,MU],borderWidth:2,borderColor:'#fff'}]},options:{cutout:'65%',plugins:{legend:{position:'bottom',labels:{font:{size:10},boxWidth:10,padding:12}}}}});
+</script>
+</body>
+</html>
